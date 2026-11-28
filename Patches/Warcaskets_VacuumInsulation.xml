@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- What "VFE Pirates Warcaskets Vacuum Patch" (Why.VFE.WarcasketsVacuumPatch) does for the 13 VFE Pirates helmets,
+	     for every warcasket helmet: vacuum resistance 1 and insulation 300 / 300. Besides the VFE Pirates ones that is
+	     today the Shipcracker, Toxin, Medic, Overlord and Hemophage warcaskets, the three Royal Warcaskets (Continued)
+	     helmets and the Alpha Mechs mech controller helmet; a new warcasket mod is covered too. Loads after the mods'
+	     own patches (their VGE 0.65, Toxin's setting-gated 0.65 / 0.7, Why's 1), so every helmet ends with one value 1.
+	     Why's patch adds a second equippedStatOffsets node; only the first node of each helmet gets the value.
+	     Body and shoulder pieces unchanged. -->
+
+	<!-- vacuum resistance: drop every value the helmet carries, then set 1 -->
+	<Operation Class="PatchOperationRemove" MayRequire="OskarPotocki.VFE.Pirates">
+		<success>Always</success>
+		<xpath>Defs/VFEPirates.WarcasketDef[@ParentName="VFEP_WarcasketHelmetBase"]/equippedStatOffsets/VacuumResistance</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VFE.Pirates">
+		<success>Always</success>
+		<xpath>Defs/VFEPirates.WarcasketDef[@ParentName="VFEP_WarcasketHelmetBase" and not(equippedStatOffsets)]</xpath>
+		<value>
+			<equippedStatOffsets />
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VFE.Pirates">
+		<xpath>Defs/VFEPirates.WarcasketDef[@ParentName="VFEP_WarcasketHelmetBase"]/equippedStatOffsets[1]</xpath>
+		<value>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+		</value>
+	</Operation>
+
+	<!-- insulation: same 300 / 300 as Why's patch -->
+	<Operation Class="PatchOperationRemove" MayRequire="OskarPotocki.VFE.Pirates">
+		<success>Always</success>
+		<xpath>Defs/VFEPirates.WarcasketDef[@ParentName="VFEP_WarcasketHelmetBase"]/statBases/*[self::Insulation_Cold or self::Insulation_Heat]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VFE.Pirates">
+		<xpath>Defs/VFEPirates.WarcasketDef[@ParentName="VFEP_WarcasketHelmetBase"]/statBases</xpath>
+		<value>
+			<Insulation_Cold>300</Insulation_Cold>
+			<Insulation_Heat>300</Insulation_Heat>
+		</value>
+	</Operation>
+</Patch>
