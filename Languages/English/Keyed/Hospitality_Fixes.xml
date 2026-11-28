@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hospitality: the English texts of two leaderless "Faction angered" letters are swapped. When a whole visitor
+  group is lost on the map and the faction has no leader, GuestUtility.OnLostEntireGroup formats
+  LostGroupFactionAngerLeaderless with (faction name, goodwill), and that key holds the "upset with you for
+  recruiting" text. RecruitFactionAngerLeaderless is formatted with (faction name, guest name, goodwill) and
+  holds the "never heard back" text, so it also never names the guest. Each key gets the other's wording here.
+  Keyed entries from a later mod replace earlier ones (LoadedLanguage.LoadFromFile_Keyed uses SetOrAdd).
+  Drop this file when Hospitality fixes its Keyed/Hospitality.xml.
+-->
+<LanguageData>
+  <RecruitFactionAngerLeaderless>The members of {0} are upset with you for recruiting {1} ({2}).</RecruitFactionAngerLeaderless>
+  <LostGroupFactionAngerLeaderless>The members of {0} never heard back of their delegation ({1}).</LostGroupFactionAngerLeaderless>
+</LanguageData>
