@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The "Chat On Comms" recreation (FSF Tweaks option, or Tweaks Galore's Chatty Comms) lists only the vanilla comms
+	     console (and the wall-mounted one). Fortifications - Industrial's radio terminal is a Building_CommsConsole too,
+	     so pawns may chat on it as well. Its own "Radio listening" recreation (JoyGiverDef ListenRadio) has baseChance 0
+	     and never runs. Does nothing while neither option is on (their defs are then absent). -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/JoyGiverDef[defName="FSF_ChatOnComms" or defName="TweaksGalore_ChattyComms"]/thingDefs[not(li="FT_Radio")]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/JoyGiverDef[defName="FSF_ChatOnComms" or defName="TweaksGalore_ChattyComms"]/thingDefs[not(li="FT_Radio")]</xpath>
+			<value>
+				<li MayRequire="aoba.fortress.industrial">FT_Radio</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>
