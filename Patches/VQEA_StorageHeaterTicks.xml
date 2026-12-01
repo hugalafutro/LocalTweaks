@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The ancient storage heater has a CompHeatPusher (6 heat/s up to 18 C, no power) but no tickerType, and neither has its
+	     VQEA_AncientsBuildingBase nor BuildingBase, so it defaults to Never: the comp never ticks and the heater never heats.
+	     Rare, like the vanilla heater (CompHeatPusher.CompTickRare pushes 250 ticks' worth of heat). Skipped if the mod adds one. -->
+	<Operation Class="PatchOperationConditional" MayRequire="vanillaquestsexpanded.ancients">
+		<xpath>Defs/ThingDef[defName="VQEA_AncientStorageHeater"]/tickerType</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="VQEA_AncientStorageHeater"]</xpath>
+			<value>
+				<tickerType>Rare</tickerType>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>
