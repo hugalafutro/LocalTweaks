@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Replace Stuff (Defs/VanillaFurnitureExpanded.xml) puts VFE's wardrobe (Table_Wardrobe) in its "Wardrobes" group,
+	     which it turns into the replace tag "Wardrobes". Its VFE Spacer list gives the illuminated dresser and end table
+	     their groups but leaves out the illuminated wardrobe (VFES_Table_IlluminatedWardrobe), so that one cannot be
+	     placed over a wardrobe. Give it the same tag. Both are 2x1. -->
+	<Operation Class="PatchOperationConditional" MayRequire="VanillaExpanded.VFESpacer">
+		<xpath>Defs/ThingDef[defName="VFES_Table_IlluminatedWardrobe"]/replaceTags</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="VFES_Table_IlluminatedWardrobe"]/replaceTags</xpath>
+			<value>
+				<li>Wardrobes</li>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="VFES_Table_IlluminatedWardrobe"]</xpath>
+			<value>
+				<replaceTags>
+					<li>Wardrobes</li>
+				</replaceTags>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>
