@@ -5,18 +5,6 @@
 	     that inherits its category from a parent gets its own node, added only while it has none. success=Always
 	     keeps a missing mod silent, so each operation retires itself if either side sorts the def out. -->
 
-	<!-- MSS Tweaks and Fun: Build / Other. The cracked wall is a wall; the tunnel entrance reaches other maps -->
-	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">
-		<success>Always</success>
-		<xpath>Defs/ThingDef[defName="MSS_CrackedWall"]/designationCategory[.="Structure"]</xpath>
-		<value><designationCategory>Ferny_Walls</designationCategory></value>
-	</Operation>
-	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">
-		<success>Always</success>
-		<xpath>Defs/ThingDef[defName="MSSFP_TunnelEntrance"]/designationCategory[.="Structure"]</xpath>
-		<value><designationCategory>Ferny_Outreach</designationCategory></value>
-	</Operation>
-
 	<!-- [AV] Mechtech: Environment / Other. The neutro freezer and neutro cooler cool things -->
 	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">
 		<success>Always</success>
@@ -68,12 +56,6 @@
 		<success>Always</success>
 		<xpath>Defs/ThingDef[defName="ComputingSystemSW"]/designationCategory[.="Misc"]</xpath>
 		<value><designationCategory>Ferny_ResearchProduction</designationCategory></value>
-	</Operation>
-	<!-- MSS Tweaks and Fun: the peeler -->
-	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">
-		<success>Always</success>
-		<xpath>Defs/ThingDef[defName="MSSFP_HumanProcessor"]/designationCategory[.="Misc"]</xpath>
-		<value><designationCategory>Ferny_Control</designationCategory></value>
 	</Operation>
 	<!-- Alpha Memes: the mesoamerican pyramid -->
 	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">

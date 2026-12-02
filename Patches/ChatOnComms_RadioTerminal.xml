@@ -3,14 +3,30 @@
 	<!-- The "Chat On Comms" recreation (FSF Tweaks option, or Tweaks Galore's Chatty Comms) lists only the vanilla comms
 	     console (and the wall-mounted one). Fortifications - Industrial's radio terminal is a Building_CommsConsole too,
 	     so pawns may chat on it as well. Its own "Radio listening" recreation (JoyGiverDef ListenRadio) has baseChance 0
-	     and never runs. Does nothing while neither option is on (their defs are then absent). -->
+	     and never runs. Does nothing while neither option is on (their defs are then absent).
+	     Both options give the console building joyKind Social, matching their job; the radio kept its own
+	     FT_RadioTuning, so chatting on it logged "Joy source joyKind and jobDef.joyKind are not the same"
+	     (JoyUtility.JoyTickCheckEnd, once per session). The radio gets Social too; its own giver never runs. -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/JoyGiverDef[defName="FSF_ChatOnComms" or defName="TweaksGalore_ChattyComms"]/thingDefs[not(li="FT_Radio")]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>Defs/JoyGiverDef[defName="FSF_ChatOnComms" or defName="TweaksGalore_ChattyComms"]/thingDefs[not(li="FT_Radio")]</xpath>
-			<value>
-				<li MayRequire="aoba.fortress.industrial">FT_Radio</li>
-			</value>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/JoyGiverDef[defName="FSF_ChatOnComms" or defName="TweaksGalore_ChattyComms"]/thingDefs[not(li="FT_Radio")]</xpath>
+					<value>
+						<li MayRequire="aoba.fortress.industrial">FT_Radio</li>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="FT_Radio"]/building/joyKind</xpath>
+					<match Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="FT_Radio"]/building/joyKind</xpath>
+						<value>
+							<joyKind>Social</joyKind>
+						</value>
+					</match>
+				</li>
+			</operations>
 		</match>
 	</Operation>
 </Patch>

@@ -31,24 +31,6 @@
 		<xpath>Defs/ThingDef[defName="MPX_SourceSoilPlanter"]/designationCategory[.="Production"]</xpath>
 		<value><designationCategory>Ferny_Farming</designationCategory></value>
 	</Operation>
-	<!-- MSS Flavour Pack: the Pondering Orb speeds up research and links to the multi-analyzer -->
-	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">
-		<success>Always</success>
-		<xpath>Defs/ThingDef[defName="MSSFP_AICore"]/designationCategory[.="Production"]</xpath>
-		<value><designationCategory>Ferny_ResearchProduction</designationCategory></value>
-	</Operation>
-	<!-- MSS Flavour Pack: the sun tower is a map-wide grow light -->
-	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">
-		<success>Always</success>
-		<xpath>Defs/ThingDef[defName="MSSFP_SunTower"]/designationCategory[.="Production"]</xpath>
-		<value><designationCategory>Ferny_Farming</designationCategory></value>
-	</Operation>
-	<!-- MSS Flavour Pack: the vending machine sells tea and snacks for silver -->
-	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">
-		<success>Always</success>
-		<xpath>Defs/ThingDef[defName="MSSFP_Vending_Machine"]/designationCategory[.="Production"]</xpath>
-		<value><designationCategory>Ferny_Kitchen</designationCategory></value>
-	</Operation>
 	<!-- Rimsenal - Plants Pack: the oxykelp vat makes oxygen for the ship, so it sits in "Space / Vacuum", the tab
 	     where Better Architect puts the Vanilla Gravship Expanded oxygen pumps, tanks and harvester -->
 	<Operation Class="PatchOperationReplace" MayRequire="ferny.BetterArchitect">

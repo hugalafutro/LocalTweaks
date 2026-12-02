@@ -60,8 +60,6 @@
 - Hospitality: Casino + Det's Xenotypes - Boglegs + VFE Settlers: the tongo, billiards and faro tables are casino equipment like the poker table (pricing gizmo, earnings; guests pay per game, faro through Casino's own poker driver).
 - Blueprints (Continued) + Better Architect Menu / Loading Screen Repository: Blueprints tab nested under Colony and the blueprint loading tip, as those mods do for the old Blueprints fork.
 - Core + VFE Tribals: hoopstone ring, Game of Ur board and floor painting stay buildable after the colony advances past Neolithic.
-- MSS Flavour Pack: the exorcism operation costs 10 gold as described, not 100.
-- MSS Flavour Pack + Vanilla Events Expanded: its VEE compat uses the renamed purple-event conditions (VEE_Scorch, VEE_Whiteout, VEE_LongNight, VEE_PsychicBloom).
 - Tweaks Galore: the "Trader available" alert no longer shows a literal {0} before the trader list.
 - Block Unwanted Minutiae: the recruit letter reads "New recruit: Name" again, not "New recruit: {0}: Name".
 - Hospitality: the leaderless "Faction angered" letters carry the right text (lost visitor group: "never heard back of their delegation"; recruiting: names the guest), the mod has the two swapped.
@@ -74,13 +72,13 @@
 - Battery Charge Display: removes the leftover static sun shadow from the three batteries it restyles (config error on load).
 - Turrets For All + Better Architect Menu: its turrets and artillery sit under Fight / Weapons with the vanilla turrets, not under Other.
 - VFE Factory + Better Architect Menu: the neutroamine synthesizer stays under Automate / Factory.
-- Better Architect Menu: eight buildings from Sparkling Worlds, [AV] Mechtech, More Phytokin Xenotypes, MSS Flavour Pack and Rimsenal - Plants Pack move from Make / Other to the tab that fits (Refine, Produce, Mechanoids, Farm, Research, Feed, Space / Vacuum).
-- Better Architect Menu: nine buildings from Barbs And Moats, Fortifications - Industrial and MSS Flavour Pack move from Fight / Other to Barricades, Traps and Weapons.
-- Better Architect Menu: thirteen buildings from MSS Tweaks and Fun, [AV] Mechtech, Sparkling Worlds, Shelf Stack Logistics, adaptive storage packs and Alpha Memes move out of Other / Miscellaneous tabs; Shelf Stack Logistics gets a Store / Logistics tab.
+- Better Architect Menu: five buildings from Sparkling Worlds, [AV] Mechtech, More Phytokin Xenotypes and Rimsenal - Plants Pack move from Make / Other to the tab that fits (Refine, Produce, Mechanoids, Farm, Space / Vacuum).
+- Better Architect Menu: seven buildings from Barbs And Moats and Fortifications - Industrial move from Fight / Other to Barricades.
+- Better Architect Menu: ten buildings from [AV] Mechtech, Sparkling Worlds, Shelf Stack Logistics, adaptive storage packs and Alpha Memes move out of Other / Miscellaneous tabs; Shelf Stack Logistics gets a Store / Logistics tab.
 - VFE Factory + [AV] Mechtech (personal tweak): the neutroamine synthesizer can also run on neurofoam instead of raw meat (second process in its list).
 - Vanilla Cooking Expanded (personal tweak): every milk in the cheese press comes in both the normal and the bulk size (50 -> 25 / 750 -> 375 milk and insect jelly, 40 -> 25 / 600 -> 375 night, gow and blue milk).
-- Alpha Random (personal tweak): the benign archotech fate manipulator only rolls from a hand-picked list of 78 helpful incidents and opt-in quests, no longer from every Misc / GiveQuest incident (Leo - Events and Alpha Animals file threats and weather there).
+- Alpha Random (personal tweak): the benign archotech fate manipulator only rolls from a hand-picked list of 77 helpful incidents and opt-in quests, no longer from every Misc / GiveQuest incident (Leo - Events and Alpha Animals file threats and weather there).
 - Warcaskets (personal tweak): every warcasket helmet (VFE Pirates, Shipcracker, Toxin, Medic, Overlord, Hemophage, Royal Warcaskets, Alpha Mechs) gets vacuum resistance 1 and insulation 300 / 300, like the Why VFE Pirates vacuum patch does for VFE Pirates helmets only.
 - Vanilla Quests Expanded - Ancients: the ancient storage heater actually heats (6 heat/s up to 18 C, no power); it never ticked before.
-- FSF Tweaks / Tweaks Galore chat on comms + Fortifications - Industrial: pawns also chat on the radio terminal for social recreation.</description>
+- FSF Tweaks / Tweaks Galore chat on comms + Fortifications - Industrial: pawns also chat on the radio terminal for social recreation (no joy kind mismatch error).</description>
 </ModMetaData>

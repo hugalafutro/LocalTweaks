@@ -117,8 +117,6 @@
 						<li MayRequire="biomesteam.biomescaverns">BMT_Incident_PhosphoricLights</li>	<!-- phosphoric lights -->
 						<!-- Hospitality (Continued) -->
 						<li MayRequire="orion.hospitality">HappyGuestJoins</li>	<!-- happy guest joins -->
-						<!-- MSS Tweaks and Fun -->
-						<li MayRequire="mss.flavourpack">MSSFP_WandererJoin_Template</li>	<!-- a familiar face arrives -->
 						<!-- Alpha Animals -->
 						<li MayRequire="sarg.alphaanimals">AA_ResourcePodCrash</li>	<!-- alpha animal resource pod crash -->
 						</whiteList>
