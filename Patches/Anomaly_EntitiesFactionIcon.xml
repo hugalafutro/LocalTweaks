@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The hidden Entities faction ("Dark entities": shamblers, fleshbeasts, hostile obelisk duplicates) has no factionIconPath,
+	     so FactionDef.FactionIcon falls back to BaseContent.BadTex. A captured hostile duplicate keeps that faction, and the
+	     prisoner tab then draws the missing-texture square beside "Dark entities". Borrows the Horax cult icon, the only
+	     Anomaly faction icon. Skipped if the def gets an icon of its own. -->
+	<Operation Class="PatchOperationConditional" MayRequire="Ludeon.RimWorld.Anomaly">
+		<xpath>Defs/FactionDef[defName="Entities"]/factionIconPath</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/FactionDef[defName="Entities"]</xpath>
+			<value>
+				<factionIconPath>World/WorldObjects/Expanding/HoraxCult</factionIconPath>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>
