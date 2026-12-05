@@ -4,7 +4,20 @@
 	     JobToolDef's workbenchDefs, so a pawn cooking at Vanilla Helixien Gas Expanded's gas stove stood there
 	     empty-handed (no spoon stir). Its own Appliances Expanded compat maps chemfuel benches the same way: append
 	     each gas bench to the tool of the vanilla bench it stands in for. The gas refinery and crematorium get none,
-	     like their vanilla counterparts. -->
+	     like their vanilla counterparts. Helixien Gas Production's two large gas benches (the gas twins of
+	     VFE Production's large stove and large smithy, which SMYT maps itself) get the same tools below. -->
+	<Operation Class="PatchOperationSequence" MayRequire="meathax.ShowMeYourTools,cixwow.helixiengasproduction">
+		<operations>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_Spoon"]/workbenchDefs[not(li="VFE_TableStoveLargeGas")]</xpath>
+				<value><li>VFE_TableStoveLargeGas</li></value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_BenchWelder"]/workbenchDefs[not(li="VFE_TableSmithyLargeGas")]</xpath>
+				<value><li>VFE_TableSmithyLargeGas</li></value>
+			</li>
+		</operations>
+	</Operation>
 	<Operation Class="PatchOperationSequence" MayRequire="meathax.ShowMeYourTools,VanillaExpanded.HelixienGas">
 		<operations>
 			<li Class="PatchOperationAdd">

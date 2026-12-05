@@ -10,6 +10,7 @@
 	       Alpha Implants animal prosthetics tables - assemble prosthetics and bionics
 	       Fortifications - Industrial lathe - machines barrels and components
 	     Spoon (stove): Rimsenal Spacer nutrient processor - cooks simple meals only
+	                    Vanilla Cooking Expanded grill, deep fryer, canning machine, condiment prep table
 	     Drug flask (drug lab): Fortifications - Industrial chemistry table - synthesizes neutroamine
 	     Chisel and mallet (stonecutter's table): Fortifications - Industrial concrete mixer - crushes stone
 
@@ -34,6 +35,15 @@
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_Spoon"]/workbenchDefs[not(li="NutrientProcessor")]</xpath>
 				<value><li>NutrientProcessor</li></value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_Spoon"]/workbenchDefs[not(li="VCE_Grill")]</xpath>
+				<value>
+					<li>VCE_Grill</li>
+					<li>VCE_DeepFrier</li>
+					<li>VCE_CanningMachine</li>
+					<li>VCE_CondimentPrepTable</li>
+				</value>
 			</li>
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_DrugSpoon"]/workbenchDefs[not(li="FT_TableChemistry")]</xpath>
