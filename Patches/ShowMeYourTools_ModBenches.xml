@@ -9,10 +9,16 @@
 	       Rimsenal faction benches (Greydale, Yeonhwa, Jotun, Tisiphone, Federation, Feral) - assemble weapons and armour
 	       Alpha Implants animal prosthetics tables - assemble prosthetics and bionics
 	       Fortifications - Industrial lathe - machines barrels and components
+	       Sparkling Worlds mechanite assembly - AI cores, rocket launchers, serums, medicine
 	     Spoon (stove): Rimsenal Spacer nutrient processor - cooks simple meals only
 	                    Vanilla Cooking Expanded grill, deep fryer, canning machine, condiment prep table
 	     Drug flask (drug lab): Fortifications - Industrial chemistry table - synthesizes neutroamine
+	                            VFE Medieval 2 fueled and electric draught labs - brew alchemical draughts
 	     Chisel and mallet (stonecutter's table): Fortifications - Industrial concrete mixer - crushes stone
+	     Needle (tailoring bench): Sparkling Worlds matterweaver - weaves synthread, hyperweave, plasteel
+	     Cleaver (butcher table): Void Universe entity anatomy table - butchers entity corpses for research
+	     Hacking device (a copy of SMYT's, whose own def only lists hack/study jobs, not DoBill):
+	       Altered Carbon 2 neural editor and compact neural editor - neural stack editing bills
 
 	     The Rimsenal Spacer survival station mixes cooking, butchering and mech disassembly at one bench and a tool
 	     matches per bench, not per recipe, so it stays without one. -->
@@ -30,6 +36,7 @@
 					<li>AI_AnimalProstheticsTable</li>
 					<li>AI_AdvancedAnimalProstheticsTable</li>
 					<li>FT_TableLathe</li>
+					<li>MechaniteAssemblySW</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
@@ -47,12 +54,56 @@
 			</li>
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_DrugSpoon"]/workbenchDefs[not(li="FT_TableChemistry")]</xpath>
-				<value><li>FT_TableChemistry</li></value>
+				<value>
+					<li>FT_TableChemistry</li>
+					<li>VFEM2_AlchemicalWorkbench</li>
+					<li>VFEM2_AlchemicalWorkbench_Electric</li>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_Needle"]/workbenchDefs[not(li="TableWeaverSW")]</xpath>
+				<value><li>TableWeaverSW</li></value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_Cleaver"]/workbenchDefs[not(li="UV_ResearchBenchButcher")]</xpath>
+				<value><li>UV_ResearchBenchButcher</li></value>
 			</li>
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/JobEffects.JobToolDef[defName="JE_Tool_BenchChisel"]/workbenchDefs[not(li="FT_TableConcreteMixer")]</xpath>
 				<value><li>FT_TableConcreteMixer</li></value>
 			</li>
 		</operations>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="meathax.ShowMeYourTools,hlx.UltratechAlteredCarbon">
+		<xpath>Defs[not(JobEffects.JobToolDef[defName="LT_Tool_NeuralHackDevice"])]</xpath>
+		<value>
+			<JobEffects.JobToolDef>
+				<defName>LT_Tool_NeuralHackDevice</defName>
+				<alwaysInFront>true</alwaysInFront>
+				<handCount>1</handCount>
+				<handPosA>0.32</handPosA>
+				<headFleck>JE_Glyph</headFleck>
+				<headInterval>1.2</headInterval>
+				<headScale>0.6</headScale>
+				<jobDefs>
+					<li>DoBill</li>
+				</jobDefs>
+				<workbenchDefs>
+					<li>AC_NeuralEditor</li>
+					<li>AC_CompactNeuralEditor</li>
+				</workbenchDefs>
+				<texPath>Things/JobEffects/Tools/HackDevice</texPath>
+				<swingStyle>Stir</swingStyle>
+				<scale>0.85</scale>
+				<reach>0.15</reach>
+				<period>0.6</period>
+				<windupAngle>8</windupAngle>
+				<stirRadius>0.05</stirRadius>
+				<tipGlowOffset>(0, -0.25)</tipGlowOffset>
+				<tipGlowFleck>JE_HackSpark</tipGlowFleck>
+				<tipGlowInterval>0.18</tipGlowInterval>
+				<tipGlowScale>0.6</tipGlowScale>
+			</JobEffects.JobToolDef>
+		</value>
 	</Operation>
 </Patch>
