@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Rimsenal - Plants Pack: the oxykelp vat is meant to push 4x the oxygen of a vanilla oxygen pump at full growth.
+	     It reads the pump rate from OxygenPump's CompProperties_OxygenPusher; Vanilla Gravship Expanded replaces that
+	     comp with its own CompProperties_ResourceTrader_OxygenPusher (not a subclass), so the lookup finds nothing and
+	     the vat falls back to its own airPerSecondPerHundredCells, the class default 0.1: 40 pumps instead of 4.
+	     Sets the vat's own value to the pump's 0.01. Retires itself once the mod sets the field. -->
+	<Operation Class="PatchOperationAdd" MayRequire="Rimsenal.Plants">
+		<success>Always</success>
+		<xpath>Defs/ThingDef[defName="Rimsenal_OxyKelpVat"]/comps/li[@Class="Rimsenal.Plants.CompProperties_OxyKelpVat" and not(airPerSecondPerHundredCells)]</xpath>
+		<value>
+			<airPerSecondPerHundredCells>0.01</airPerSecondPerHundredCells>
+		</value>
+	</Operation>
+</Patch>
