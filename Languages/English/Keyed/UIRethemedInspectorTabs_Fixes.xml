@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI Rethemed - Inspector Tabs: the Gear tab's "Stocked items" buttons (minus, plus, copy, the greyed paste) look up
+  four keys its English Gear file does not define, so their tooltips showed the raw key. Keyed entries from a later
+  mod replace earlier ones (LoadedLanguage.LoadFromFile_Keyed uses SetOrAdd). Drop this file when the mod adds them.
+-->
+<LanguageData>
+  <UIRethemedInspectorTabs_Gear_StockFewer>Want one fewer</UIRethemedInspectorTabs_Gear_StockFewer>
+  <UIRethemedInspectorTabs_Gear_StockMore>Want one more</UIRethemedInspectorTabs_Gear_StockMore>
+  <UIRethemedInspectorTabs_Gear_StockCopy>Copy these settings</UIRethemedInspectorTabs_Gear_StockCopy>
+  <UIRethemedInspectorTabs_Gear_StockNothingCopied>Nothing copied to paste</UIRethemedInspectorTabs_Gear_StockNothingCopied>
+</LanguageData>
