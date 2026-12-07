@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The intravenous drip stand is a 1x1 building drawn at drawSize (2.1, 2.3). Without a uiIconPath the icon
+	     scale is uiIconScale 0.9 x 2.1 = 1.89, and vanilla Widgets.ThingIcon ignores the def's uiIconOffset (0, 0.1),
+	     so in the inspect pane the stand (upper 73% of its texture) spilled up out of its frame. The building's own
+	     texture becomes its uiIconPath: the scale is then uiIconScale alone and every icon applies the offset.
+	     Scale 1.3 makes the stand about 0.95 of the slot tall (0.81 on gizmos); the offset moves it back to the
+	     middle. -->
+	<Operation Class="PatchOperationReplace" MayRequire="VanillaExpanded.VFEMedical">
+		<xpath>Defs/ThingDef[defName="Facility_IVDrip"]/uiIconScale</xpath>
+		<value>
+			<uiIconScale>1.3</uiIconScale>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace" MayRequire="VanillaExpanded.VFEMedical">
+		<xpath>Defs/ThingDef[defName="Facility_IVDrip"]/uiIconOffset</xpath>
+		<value>
+			<uiIconOffset>(0, 0.18)</uiIconOffset>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="VanillaExpanded.VFEMedical">
+		<xpath>Defs/ThingDef[defName="Facility_IVDrip"]</xpath>
+		<value>
+			<uiIconPath>Things/Facilities/MedicalDripStand</uiIconPath>
+		</value>
+	</Operation>
+</Patch>

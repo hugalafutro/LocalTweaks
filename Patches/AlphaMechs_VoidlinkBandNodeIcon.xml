@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The voidlink band node is a 2x2 building drawn at drawSize 8. Without a uiIconPath the icon scale is
+	     uiIconScale 0.85 x 4 = 3.4, and the node fills only the upper middle of its 512 px texture (x 184-328,
+	     y 44-307), so the icon spilled up out of the build button, the gizmo bar, the Architect menu tile and the
+	     inspect pane. The building's own texture becomes its uiIconPath: the scale is then uiIconScale alone, and the
+	     inspect pane also applies uiIconOffset (vanilla Widgets.ThingIcon skips it without a uiIconPath). Scale 1.85
+	     makes the node about 0.95 of the slot tall (0.81 on gizmos); the offset moves it back to the middle. -->
+	<Operation Class="PatchOperationReplace" MayRequire="sarg.alphamechs">
+		<xpath>Defs/ThingDef[defName="AM_GreaterBandNode"]/uiIconScale</xpath>
+		<value>
+			<uiIconScale>1.85</uiIconScale>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="sarg.alphamechs">
+		<xpath>Defs/ThingDef[defName="AM_GreaterBandNode"]</xpath>
+		<value>
+			<uiIconPath>Things/Building/AM_GreaterMechband</uiIconPath>
+			<uiIconOffset>(0, 0.27)</uiIconOffset>
+		</value>
+	</Operation>
+</Patch>
