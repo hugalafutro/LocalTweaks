@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Vanilla Temperature Expanded (personal tweak): the gravship launch dialog counts heat sources and warns "Few
+	     functional heat sources" below one per 250 substructure cells. It counts Building_Heater, strong heat pushers
+	     and defs with VEF's GravshipLaunchExtension isHeater; VTE tags its heaters but not the AC room units, so a ship
+	     heated by the AC network gets the warning on every launch. Tags both AC units (they heat as well as cool). -->
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/ThingDef[defName="VTE_ACUnit" or defName="VTE_ACUnitWall"]</xpath>
+		<value>
+			<li Class="VEF.Buildings.GravshipLaunchExtension">
+				<isHeater>true</isHeater>
+			</li>
+		</value>
+	</Operation>
+</Patch>
