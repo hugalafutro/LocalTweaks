@@ -82,5 +82,6 @@
 - Vanilla Quests Expanded - Ancients: the ancient storage heater actually heats (6 heat/s up to 18 C, no power); it never ticked before.
 - FSF Tweaks / Tweaks Galore chat on comms + Fortifications - Industrial: pawns also chat on the radio terminal for social recreation (no joy kind mismatch error).
 - Vanilla Temperature Expanded (personal tweak): AC units count as heat sources in the gravship launch dialog (no "Few functional heat sources" warning on an AC-heated ship).
-- Anomaly: the hidden "Dark entities" faction borrows the Horax cult icon (no missing-texture square on captured hostile duplicates).</description>
+- Anomaly: the hidden "Dark entities" faction borrows the Horax cult icon (no missing-texture square on captured hostile duplicates).
+- Persona Warcasket Weapons: kyokatana and voltrender hit sounds play at the pawn with distance falloff and vanilla mono sword volume, not at full volume on the camera anywhere on the map.</description>
 </ModMetaData>
