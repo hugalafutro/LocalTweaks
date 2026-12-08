@@ -2,8 +2,9 @@
 <Patch>
 	<!-- Persona Warcasket Weapons (Continued): its two own melee hit sounds (kyokatana GS_KatanaSwing, voltrender
 	     GS_EMPSwordSwing) are onCamera, so they play at the camera with no distance falloff and are heard at full
-	     volume anywhere on the map, and at volume 100 (vanilla mono sword 17~20). Played at the pawn instead, with
-	     the vanilla mono sword volume. The crustbreaker and bifurcator use vanilla sounds and are unchanged.
+	     volume anywhere on the map, and at volume 100 (vanilla melee hits 15~26). Played at the pawn instead, with
+	     volume 40: the clips are mixed quieter than vanilla's, so 17~20 was too quiet in game. The crustbreaker
+	     and bifurcator use vanilla sounds and are unchanged.
 	     Both xpaths match only the current values, so the patch retires itself once the mod changes them. -->
 
 	<Operation Class="PatchOperationRemove">
@@ -14,7 +15,7 @@
 		<success>Always</success>
 		<xpath>Defs/SoundDef[defName="GS_KatanaSwing" or defName="GS_EMPSwordSwing"]/subSounds/li/volumeRange[.="100"]</xpath>
 		<value>
-			<volumeRange>17~20</volumeRange>
+			<volumeRange>40</volumeRange>
 		</value>
 	</Operation>
 </Patch>
