@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Packs Are Not Belts moves the Alpha Mechs mechanitor packs (crypto, beamcaster, voidlink) to its own
+	     "mechanitor" layer on the torso, but has no patch for Apex Mechanoids, so the mechamancer pack stayed on the
+	     vanilla Belt layer (utility slot, waist) and could not be worn with a belt item. Same change as Packs Are Not
+	     Belts makes for Alpha Mechs: torso always, the mechanitor layer only while its "useMechLayer" setting is on. -->
+	<!-- MayRequire only works on list items, so both operations sit in a sequence. -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace" MayRequire="Mortis.ApexMechanoids,turnovus.submod.backpacksarenotbelts">
+				<xpath>Defs/ThingDef[defName="APM_Apparel_MechamancerPack"]/apparel/bodyPartGroups</xpath>
+				<value>
+					<bodyPartGroups>
+						<li>Torso</li>
+					</bodyPartGroups>
+				</value>
+			</li>
+			<li Class="PacksAreNotBelts.PatchOperationModSetting" MayRequire="Mortis.ApexMechanoids,turnovus.submod.backpacksarenotbelts">
+				<setting>useMechLayer</setting>
+				<operation Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="APM_Apparel_MechamancerPack"]/apparel/layers</xpath>
+					<value>
+						<layers>
+							<li>PacksAreNotBelts_Mechanitor</li>
+						</layers>
+					</value>
+				</operation>
+			</li>
+		</operations>
+	</Operation>
+</Patch>
