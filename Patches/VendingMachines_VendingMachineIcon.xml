@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The vending machine is a 1x1 building drawn at drawSize 3.5. Without a uiIconPath the icon scale is
+	     uiIconScale 0.6 x 3.5 = 2.1, and the machine fills only the upper middle of its 512 px texture (x 189-321,
+	     y 60-315), so the icon spilled up out of the build button and the "Build copy" gizmo. The building's own
+	     south texture becomes its uiIconPath: the scale is then uiIconScale alone, and every icon applies
+	     uiIconOffset. Scale 1.9 makes the machine about 0.95 of the slot tall (0.81 on gizmos); the offset moves it
+	     back to the middle. Same method as VFEMedical_IVDripIcon.xml. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods><li>Hospitality: Vending machines</li></mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="VendingMachine"]/uiIconScale</xpath>
+					<value>
+						<uiIconScale>1.9</uiIconScale>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="VendingMachine"]</xpath>
+					<value>
+						<uiIconPath>Things/Building/VendingMachine/VendingMachine_south</uiIconPath>
+						<uiIconOffset>(0, 0.24)</uiIconOffset>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

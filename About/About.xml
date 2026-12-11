@@ -83,5 +83,6 @@
 - FSF Tweaks / Tweaks Galore chat on comms + Fortifications - Industrial: pawns also chat on the radio terminal for social recreation (no joy kind mismatch error).
 - Vanilla Temperature Expanded (personal tweak): AC units count as heat sources in the gravship launch dialog (no "Few functional heat sources" warning on an AC-heated ship).
 - Anomaly: the hidden "Dark entities" faction borrows the Horax cult icon (no missing-texture square on captured hostile duplicates).
-- Persona Warcasket Weapons: kyokatana and voltrender hit sounds play at the pawn with distance falloff at volume 40, not at full volume on the camera anywhere on the map.</description>
+- Persona Warcasket Weapons: kyokatana and voltrender hit sounds play at the pawn with distance falloff at volume 40, not at full volume on the camera anywhere on the map.
+- Hospitality: Vending machines: the vending machine icon fits its frame on the build button and the "Build copy" gizmo (it spilled up out of it).</description>
 </ModMetaData>
