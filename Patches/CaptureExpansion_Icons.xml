@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Both are 1x1 buildings drawn at drawSize 3, so without a uiIconPath the icon scale is uiIconScale x 3:
+	     - restraint cross: 0.65 x 3 = 1.95, and the cross fills y 30-285 of its 384 px south texture = 1.29 slots tall,
+	       centred 0.09 of the texture above the middle, so it spilled up out of the build button, gizmo bar, Architect
+	       card and inspect pane. Its south texture becomes its uiIconPath (the scale is then uiIconScale alone and every
+	       icon applies uiIconOffset): scale 1.43, offset back to the middle;
+	     - electric chair: 0.6 x 3 = 1.8, and the chair fills y 108-270 = 0.76 slot tall, centred, so it looked small.
+	       Only the scale changes: 0.75 x 3 = 2.25.
+	     Each ends about 0.95 of the slot tall. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods><li>Capture Expansion</li></mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="CE_RestraintCross"]/uiIconScale</xpath>
+					<value>
+						<uiIconScale>1.43</uiIconScale>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="CE_RestraintCross"]</xpath>
+					<value>
+						<uiIconPath>Things/Building/DungeonProps/Misc/Cross_south</uiIconPath>
+						<uiIconOffset>(0, 0.13)</uiIconOffset>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="CE_ElectricChair"]/uiIconScale</xpath>
+					<value>
+						<uiIconScale>0.75</uiIconScale>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>
