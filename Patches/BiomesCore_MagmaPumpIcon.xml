@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The magma pump is a 3x3 building drawn at drawSize 4.5. Without a uiIconPath the icon scale is uiIconScale 1 x
+	     4.5/3 = 1.5, and the pump fills y 25-775 of its 1024 px texture, centred 0.11 of the texture above the middle, so
+	     the icon was 1.1 slots tall and spilled up out of the Architect card, build button and inspect pane. Its texture
+	     becomes its uiIconPath (the scale is then uiIconScale alone and every icon applies uiIconOffset): scale 1.23
+	     makes the pump about 0.9 of the slot tall, the offset moves it back to the middle. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods><li>Biomes! Core</li></mods>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="BMT_MagmaPump"]</xpath>
+			<value>
+				<uiIconPath>BiomesCore_Things/MagmaPump/MagmaPump</uiIconPath>
+				<uiIconScale>1.23</uiIconScale>
+				<uiIconOffset>(0, 0.13)</uiIconOffset>
+			</value>
+		</match>
+	</Operation>
+</Patch>

@@ -3,11 +3,12 @@
 	<!-- Both buildings are drawn at twice their footprint, so without a uiIconPath the icon scale is uiIconScale 1 x 2
 	     and each overflowed the build button, gizmo bar, Architect card and inspect pane frame:
 	     - concrete mixer, 2x2 at drawSize 4: it fills y 57-201 of its 256 px texture = 1.13 slots tall, centred, so only
-	       the scale changes: 0.84 x 2 = 1.69;
+	       the scale changes: 0.73 x 2 = 1.46, about 0.82 of the slot tall (0.95 still looked too big: the mixer is solid
+	       from edge to edge, where most buildings leave open space);
 	     - radio terminal, 1x1 at drawSize 2: it fills y 17-96 of its 128 px south texture = 1.23 slots tall, centred 0.06
 	       of the texture above the middle. Its south texture becomes its uiIconPath (the scale is then uiIconScale alone
 	       and every icon applies uiIconOffset): scale 1.54, offset back to the middle.
-	     Each ends about 0.95 of the slot tall. -->
+	     The radio ends about 0.95 of the slot tall. -->
 	<Operation Class="PatchOperationFindMod">
 		<mods><li>Fortifications - Industrial</li></mods>
 		<match Class="PatchOperationSequence">
@@ -15,7 +16,7 @@
 				<li Class="PatchOperationAdd">
 					<xpath>Defs/ThingDef[defName="FT_TableConcreteMixer"]</xpath>
 					<value>
-						<uiIconScale>0.84</uiIconScale>
+						<uiIconScale>0.73</uiIconScale>
 					</value>
 				</li>
 				<li Class="PatchOperationAdd">
