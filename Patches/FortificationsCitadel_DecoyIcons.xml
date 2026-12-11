@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The three decoys are drawn much larger than their footprint, so without a uiIconPath the icon scale is
+	     uiIconScale 1 x drawSize / size, and each overflowed the build button, gizmo bar, Architect card and inspect pane:
+	     - infrasonic decoy, 2x2 at drawSize 4: scale 2, the decoy fills y 21-407 of its 512 px texture = 1.51 slots tall,
+	       centred 0.08 of the texture above the middle;
+	     - electromagnetic signal decoy, 3x3 at (4, 7.5): scale 1.33, it fills y 52-922 of its 960 px tall texture = 1.21
+	       slots tall, centred;
+	     - high-energy signal decoy, 4x4 at drawSize 6: scale 1.5, it fills y 18-325 of its 384 px texture = 1.2 slots tall,
+	       centred 0.05 above the middle.
+	     The two off-centre ones get their own texture as uiIconPath (the scale is then uiIconScale alone and every icon
+	     applies uiIconOffset), with an offset back to the middle; the centred one only gets a smaller uiIconScale.
+	     Each ends about 0.95 of the slot tall. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods><li>Fortification Industrial - Citadel</li></mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="FTC_InfrasonicDecoy"]</xpath>
+					<value>
+						<uiIconPath>Things/DecoyFacility_AnimalEvent</uiIconPath>
+						<uiIconScale>1.26</uiIconScale>
+						<uiIconOffset>(0, 0.1)</uiIconOffset>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="FTC_SignalDecoy"]</xpath>
+					<value>
+						<uiIconScale>0.79</uiIconScale>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="FTC_EnegryDecoy"]</xpath>
+					<value>
+						<uiIconPath>Things/DecoyFacility_SpacerEvent</uiIconPath>
+						<uiIconScale>1.19</uiIconScale>
+						<uiIconOffset>(0, 0.06)</uiIconOffset>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>
