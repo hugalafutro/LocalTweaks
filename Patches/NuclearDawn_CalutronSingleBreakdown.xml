@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The calutron (FT_Centrifuge) lists CompProperties_Breakdownable and CompProperties_Flickable in its own comps,
+	     and its parent FT_BenchBase (Fortifications - Industrial) already has both, so the building gets two of each.
+	     Each breakdown comp rolls on its own, and the game reads only the first one (IsBrokenDown, the bench's bill
+	     check, the power net, WorkGiver_FixBrokenDownBuilding). When the second one breaks, the inspect pane says
+	     "Broken down" while the machine keeps running and nobody can repair it; after a reload both are broken, the
+	     repair clears only the first, and the machine is broken again on every later load. The calutron's own two
+	     entries go; the inherited ones stay. A calutron saved as broken loads broken once and is repaired normally. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods><li>Fortification Industrial -Nuclear Dawn</li></mods>
+		<match Class="PatchOperationRemove">
+			<xpath>Defs/ThingDef[defName="FT_Centrifuge"]/comps/li[@Class="CompProperties_Breakdownable" or @Class="CompProperties_Flickable"]</xpath>
+		</match>
+	</Operation>
+</Patch>
