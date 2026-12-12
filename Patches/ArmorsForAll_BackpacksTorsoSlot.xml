@@ -16,6 +16,29 @@
 					<countsAsClothingForNudity>false</countsAsClothingForNudity>
 				</value>
 			</li>
+			<!-- The non-CE defs set no WorkToMake, so each backpack took 1 work. These are the mod's own CE values.
+			     Each add is skipped once the mod sets a value itself. -->
+			<li Class="PatchOperationAdd" MayRequire="Bamba.AllBambaArmors">
+				<success>Always</success>
+				<xpath>Defs/ThingDef[defName="ABA_Backpack_Industrial"]/statBases[not(WorkToMake)]</xpath>
+				<value>
+					<WorkToMake>8000</WorkToMake>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd" MayRequire="Bamba.AllBambaArmors">
+				<success>Always</success>
+				<xpath>Defs/ThingDef[defName="ABA_Backpack_Spacer"]/statBases[not(WorkToMake)]</xpath>
+				<value>
+					<WorkToMake>9600</WorkToMake>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd" MayRequire="Bamba.AllBambaArmors">
+				<success>Always</success>
+				<xpath>Defs/ThingDef[defName="ABA_Backpack_Ultra"]/statBases[not(WorkToMake)]</xpath>
+				<value>
+					<WorkToMake>11520</WorkToMake>
+				</value>
+			</li>
 		</operations>
 	</Operation>
 </Patch>
