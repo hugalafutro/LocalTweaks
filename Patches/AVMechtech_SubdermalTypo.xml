@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- [AV] Mechtech's operation is labeled "remove subderrmal armor", so searching "subdermal" does not find it.
+	     Matches only the typo; does nothing once the mod is fixed. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="AV_RemoveSubdermalArmor"]/label[.="remove subderrmal armor"]</xpath>
+		<value>
+			<label>remove subdermal armor</label>
+		</value>
+		<success>Always</success>
+	</Operation>
+</Patch>
