@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The industrial, spacer and ultra backpacks sit on the Belt layer but cover the shoulders, while the Vanilla
+	     Apparel Expanded - Accessories backpack covers the torso on the same layer, so a pawn could wear one of each.
+	     Torso on the shared abstract base makes them exclusive. Torso apparel counts as a shirt unless told otherwise,
+	     hence countsAsClothingForNudity, same as the VAE backpack. -->
+	<!-- MayRequire only works on list items, so the operations sit in a sequence. -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace" MayRequire="Bamba.AllBambaArmors">
+				<xpath>Defs/ThingDef[@Name="ABA_BackpackBase"]/apparel/bodyPartGroups</xpath>
+				<value>
+					<bodyPartGroups>
+						<li>Torso</li>
+					</bodyPartGroups>
+					<countsAsClothingForNudity>false</countsAsClothingForNudity>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+</Patch>
