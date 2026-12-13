@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Every royal title accepts apparel tagged PrestigeCombatGear. The mod tags only the normal glitter suit; its six
+	     prestige pieces carry just their own RoyalTier tag, so titles that ask for another tier reject them.
+	     Personal tweak: the normal glitter helmet gets the tag too, so it pairs with the suit (its own tag list holds
+	     one empty entry). No pawn kind generates apparel by this tag, so all of them stay as rare as they are. -->
+	<!-- MayRequire only works on list items, so the operation sits in a sequence. -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationAdd" MayRequire="Bamba.AllBambaArmors">
+				<success>Always</success>
+				<xpath>Defs/ThingDef[defName="ABT_Apparel_Ultra_Helmet" or defName="ABT_Apparel_Ultra_PrestigeHelmet" or defName="ABT_Apparel_Ultra_PrestigeArmor" or defName="ABT_Apparel_AS_PrestigeMarineHelmet" or defName="ABT_Apparel_AS_PrestigeMarineArmor" or defName="ABT_Apparel_IND_PrestigeCataphractHelmet" or defName="ABT_Apparel_IND_PrestigeCataphractArmor"]/apparel/tags[not(li="PrestigeCombatGear")]</xpath>
+				<value>
+					<li>PrestigeCombatGear</li>
+				</value>
+			</li>
+			<!-- Every vanilla prestige armor piece has these two offsets; the mod's prestige pieces have no psychic bonus. -->
+			<li Class="PatchOperationAdd" MayRequire="Bamba.AllBambaArmors">
+				<success>Always</success>
+				<xpath>Defs/ThingDef[defName="ABT_Apparel_Ultra_PrestigeHelmet" or defName="ABT_Apparel_Ultra_PrestigeArmor" or defName="ABT_Apparel_AS_PrestigeMarineHelmet" or defName="ABT_Apparel_AS_PrestigeMarineArmor" or defName="ABT_Apparel_IND_PrestigeCataphractHelmet" or defName="ABT_Apparel_IND_PrestigeCataphractArmor"]/equippedStatOffsets[not(PsychicSensitivity)]</xpath>
+				<value>
+					<PsychicSensitivity>0.05</PsychicSensitivity>
+					<PsychicEntropyRecoveryRate>0.033</PsychicEntropyRecoveryRate>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+</Patch>
