@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Realistic Darkness (Light) darkens only the eight Core weathers, so a night under an Odyssey or Anomaly
+	     weather (sky 0.35-0.68) is brighter than a clear one (0.25). Same levels for those weathers:
+	     - Windy has Clear's values in vanilla, so it gets the mod's Clear set.
+	     - The overcast family has Rain's values in vanilla, so it gets the mod's Rain set. Day stays vanilla.
+	     - Anomaly weathers keep their own tint and overlay; only the sky brightness changes, not by day.
+	     - Unnatural darkness is as dark as the mod's clear night at every hour.
+	     Orbit is left alone on purpose. Underground and Undercave have no night. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Realistic Darkness (Light)</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<!-- Windy = Clear -->
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="Windy"]/skyColorsDay</xpath>
+					<value>
+						<skyColorsDay>
+							<sky>(1,1,1)</sky>
+							<shadow>(0.71,0.74,0.75)</shadow>
+							<overlay>(1,1,1)</overlay>
+							<saturation>1.1</saturation>
+						</skyColorsDay>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="Windy"]/skyColorsDusk</xpath>
+					<value>
+						<skyColorsDusk>
+							<sky>(0.45,0.45,0.45)</sky>
+							<shadow>(0.95,0.88,0.91)</shadow>
+							<overlay>(0.8,0.8,0.8)</overlay>
+							<saturation>1.1</saturation>
+						</skyColorsDusk>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="Windy"]/skyColorsNightEdge</xpath>
+					<value>
+						<skyColorsNightEdge>
+							<sky>(0.35,0.35,0.35)</sky>
+							<shadow>(0.92,0.92,0.92)</shadow>
+							<overlay>(0.6,0.6,0.6)</overlay>
+							<saturation>1.1</saturation>
+						</skyColorsNightEdge>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="Windy"]/skyColorsNightMid</xpath>
+					<value>
+						<skyColorsNightMid>
+							<sky>(0.25,0.25,0.25)</sky>
+							<shadow>(0.85,0.85,0.85)</shadow>
+							<overlay>(0.3,0.3,0.3)</overlay>
+							<saturation>1.1</saturation>
+						</skyColorsNightMid>
+					</value>
+				</li>
+				<!-- Overcast family = Rain -->
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="Overcast" or defName="TorrentialRain" or defName="ToxRain" or defName="Blizzard" or defName="Sandstorm" or defName="BlindFog"]/skyColorsDusk</xpath>
+					<value>
+						<skyColorsDusk>
+							<sky>(0.40,0.40,0.40)</sky>
+							<shadow>(0.955,0.886,0.914)</shadow>
+							<overlay>(0.8,0.8,0.8)</overlay>
+							<saturation>0.9</saturation>
+						</skyColorsDusk>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="Overcast" or defName="TorrentialRain" or defName="ToxRain" or defName="Blizzard" or defName="Sandstorm" or defName="BlindFog"]/skyColorsNightEdge</xpath>
+					<value>
+						<skyColorsNightEdge>
+							<sky>(0.30,0.30,0.30)</sky>
+							<shadow>(1,1,1)</shadow>
+							<overlay>(0.6,0.6,0.6)</overlay>
+							<saturation>0.9</saturation>
+						</skyColorsNightEdge>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="Overcast" or defName="TorrentialRain" or defName="ToxRain" or defName="Blizzard" or defName="Sandstorm" or defName="BlindFog"]/skyColorsNightMid</xpath>
+					<value>
+						<skyColorsNightMid>
+							<sky>(0.25,0.25,0.25)</sky>
+							<shadow>(0.85,0.85,0.85)</shadow>
+							<overlay>(0.3,0.3,0.3)</overlay>
+							<saturation>0.8</saturation>
+						</skyColorsNightMid>
+					</value>
+				</li>
+				<!-- Anomaly: sky brightness only -->
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="BloodRain" or defName="UnnaturalFog" or defName="GrayPall"]/skyColorsDusk/sky</xpath>
+					<value><sky>(0.40,0.40,0.40)</sky></value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="BloodRain" or defName="UnnaturalFog" or defName="GrayPall"]/skyColorsNightEdge/sky</xpath>
+					<value><sky>(0.30,0.30,0.30)</sky></value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[defName="BloodRain" or defName="UnnaturalFog" or defName="GrayPall"]/skyColorsNightMid/sky</xpath>
+					<value><sky>(0.25,0.25,0.25)</sky></value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WeatherDef[@Name="UnnaturalDarknessBase"]/*[self::skyColorsDay or self::skyColorsDusk or self::skyColorsNightEdge or self::skyColorsNightMid]/sky</xpath>
+					<value><sky>(0.25,0.25,0.25)</sky></value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>
