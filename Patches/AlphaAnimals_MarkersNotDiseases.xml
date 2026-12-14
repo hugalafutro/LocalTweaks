@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Alpha Animals tracks achievements and events with short-lived marker hediffs (gathered animal resource,
+	     psionically nuzzled, feasted on..., recharging batteries, fertilized terrain). They expire through
+	     HediffCompProperties_Immunizable, the disease immunity comp, so UI Rethemed shows them as an illness on
+	     the colonist bar and colonist card. Same expiry rate through the plain SeverityPerDay comp instead.
+	     The xpath only matches markers with exactly that one -12/day timer; real diseases are untouched. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Alpha Animals</li>
+		</mods>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/HediffDef[starts-with(defName, "AA_")]/comps/li[@Class="HediffCompProperties_Immunizable" and count(*)=1 and severityPerDayNotImmune="-12"]</xpath>
+			<match Class="PatchOperationReplace">
+				<xpath>Defs/HediffDef[starts-with(defName, "AA_")]/comps/li[@Class="HediffCompProperties_Immunizable" and count(*)=1 and severityPerDayNotImmune="-12"]</xpath>
+				<value>
+					<li Class="HediffCompProperties_SeverityPerDay">
+						<severityPerDay>-12</severityPerDay>
+					</li>
+				</value>
+			</match>
+		</match>
+	</Operation>
+</Patch>
