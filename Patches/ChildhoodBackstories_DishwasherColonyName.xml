@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The dishwasher childhood ships a placeholder nothing substitutes: "the cooks of COLONYNAME".
+	     Worded like the mod's other colony backstories. Does nothing once the mod fixes the text. -->
+	<Operation Class="PatchOperationReplace" MayRequire="zylle.ChildboodBackstories">
+		<xpath>Defs/ZCB.ZCBackstoryDef[defName="ZCB_Dishwasher"]/baseDesc[contains(text(),"COLONYNAME")]</xpath>
+		<success>Always</success>
+		<value>
+			<baseDesc>[PAWN_nameDef] spent [PAWN_possessive] spare time in the kitchen. To avoid being underfoot, [PAWN_pronoun] helped wash dishes. In return, the colony's cooks taught [PAWN_objective] the basics of food prep.</baseDesc>
+		</value>
+	</Operation>
+</Patch>
