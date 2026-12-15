@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The gestalt engine is 5x5, but its texture (opaque part 0.79 wide, 0.88 tall) is drawn at drawSize 7: 5.5 tiles
+	     wide and 6.15 tall, 0.27 over the footprint left, right and below and 0.9 above. Base and tower overlays are
+	     scaled by the same 0.8114 and moved 0.253 down, so levels 0 and 1 fill the 5x5 square from top to bottom. The
+	     taller towers of levels 2 to 4 still rise above it. The shadow follows. Each step checks the original values and
+	     does nothing once the mod changes them. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="RM_GestaltEngine"][size="(5,5)"]/graphicData[drawSize="(7,7)"][not(drawOffset)][shadowData/volume="(5.03,1.0,4.25)"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="RM_GestaltEngine"]/graphicData | Defs/ThingDef[defName="RM_GestaltEngine"]/comps/li[@Class="GestaltEngine.CompProperties_Upgradeable"]/upgrades/li/overlayGraphic[drawSize="(11,11)"]</xpath>
+					<value>
+						<drawOffset>(0,0,-0.253)</drawOffset>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="RM_GestaltEngine"]/graphicData/drawSize</xpath>
+					<value>
+						<drawSize>(5.68,5.68)</drawSize>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="RM_GestaltEngine"]/comps/li[@Class="GestaltEngine.CompProperties_Upgradeable"]/upgrades/li/overlayGraphic/drawSize[text()="(11,11)"]</xpath>
+					<value>
+						<drawSize>(8.926,8.926)</drawSize>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="RM_GestaltEngine"]/graphicData/shadowData</xpath>
+					<value>
+						<shadowData>
+							<volume>(4.08,1.0,3.45)</volume>
+							<offset>(0,0,-0.456)</offset>
+						</shadowData>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

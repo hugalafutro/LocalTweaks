@@ -31,6 +31,7 @@
     <li>mlie.blockunwantedminutiae</li>
     <li>orion.hospitality</li>
     <li>shamlan.batterychargedisplay</li>
+    <li>mlie.reinforcedmechanoid2</li>
   </loadAfter>
   <url>https://github.com/hugalafutro/LocalTweaks</url>
   <description>Personal XML tweaks. Same list as the README on GitHub.
@@ -95,5 +96,6 @@
 - Armors For All Post-Medieval Tech Levels: the industrial, spacer and ultra backpacks use the same torso slot as the Vanilla Expanded backpack, so a pawn cannot wear two, and take 8000 / 9600 / 11520 work to make instead of 1.
 - Armors For All Post-Medieval Tech Levels: the glitter helmet counts as prestige combat gear, like the glitter suit, so it satisfies royal title apparel.
 - Realistic Darkness (Light): Odyssey and Anomaly weathers are as dark at dusk and night as the Core ones (orbit unchanged).
+- Reinforced Mechanoid 2 (Continued): the gestalt engine is drawn inside its 5x5 footprint (towers of levels 2 to 4 still rise above it).
 - [AV] Mechtech: the "remove subderrmal armor" operation is spelled "remove subdermal armor", so a search finds it.</description>
 </ModMetaData>
