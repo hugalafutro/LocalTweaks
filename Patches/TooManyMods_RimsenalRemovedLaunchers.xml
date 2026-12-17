@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Rimsenal (update of 2026-12-17) replaced GD_INGrenadeLauncher, GD_SKGrenadeLauncher and GD_BSLauncher with the
+	     multi-rifle. Too Many Mods' Greydale base layouts (TMM_GDDefence and its sibling) still list the three in
+	     stockpileOptions/fillWithDefs: six "Could not resolve cross-reference" errors on every start. Remove the
+	     dead entries. success Always: quiet once Too Many Mods drops them itself. -->
+	<Operation Class="PatchOperationRemove" MayRequire="wara.toomanymods">
+		<success>Always</success>
+		<xpath>Defs/KCSG.SettlementLayoutDef/stockpileOptions/fillWithDefs/li[text()="GD_INGrenadeLauncher" or text()="GD_SKGrenadeLauncher" or text()="GD_BSLauncher"]</xpath>
+	</Operation>
+</Patch>
