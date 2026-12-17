@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Colony Manager Redux 0.26.0 (2026-12-17) added a "Trade" work type (ManagedTrading) for its new trading
+	     manager. The def loads even with that manager turned off in the mod settings, and it lands in the middle of
+	     the work type list (slot 26 of 56). Saved work priorities are a plain list by slot, so every colonist's
+	     priorities from slot 26 on moved one work type over (haul and rescue ended up unassigned). The trading
+	     manager is disabled in the mod settings; remove its work type and work giver so the list is as before.
+	     Delete this file to use the trading manager (then priorities need a one-off re-alignment). -->
+	<Operation Class="PatchOperationRemove" MayRequire="ilyvion.colonymanagerredux">
+		<success>Always</success>
+		<xpath>Defs/WorkTypeDef[defName="ManagedTrading"] | Defs/WorkGiverDef[defName="ManagerTrading"]</xpath>
+	</Operation>
+</Patch>
